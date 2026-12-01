@@ -338,6 +338,7 @@ export const TestsTab = ({
   /** Сообщает родителю, что открыт блок теста (чтобы скрыть навигацию) */
   onTestModeChange?: (active: boolean) => void;
   bustDataCache?: boolean;
+  onOpenSubjectSheet?: () => void;
 }) => {
   const cfg          = getSubject(subject);
   const accentColor  = cfg?.color || 'var(--c-primary)';
@@ -398,6 +399,7 @@ export const TestsTab = ({
   const [blockSizeOpen,    setBlockSizeOpen]    = useState(false);
   const [blockSizeDraft,   setBlockSizeDraft]   = useState('');
   const listScrollRef = useRef<HTMLDivElement>(null);
+  
 
   // ── Effects ───────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -843,7 +845,8 @@ export const TestsTab = ({
   };
 
   // ── Шапка (общая для экрана блоков) ──────────────────────────────────────
-  const Header = () => (
+  const Header = ({ onOpenSubjectSheet }: { onOpenSubjectSheet?: () => void }) => (
+    
   <div
     className="px-4 pt-1 pb-3 sticky top-0 z-10"
     style={{
@@ -868,9 +871,30 @@ export const TestsTab = ({
         </div>
         
         <div className="flex flex-col items-center mt-1">
-          <p className="text-[10px] font-bold uppercase tracking-widest mb-1.5 text-center" style={{ color: accentColor }}>
-            Тесты · {cfg?.label || subject}
-          </p>
+          <button
+  type="button"
+  onClick={onOpenSubjectSheet}
+  disabled={!onOpenSubjectSheet}
+  className="inline-flex items-center justify-center gap-1 text-[10px] font-bold uppercase tracking-widest mb-1.5 text-center transition-opacity active:opacity-70 disabled:cursor-default cursor-pointer"
+  style={{ color: accentColor }}
+>
+  <span>Тесты · {cfg?.label || subject}</span>
+  {onOpenSubjectSheet && (
+    <svg
+      width="11"
+      height="11"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="opacity-85 flex-shrink-0"
+    >
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  )}
+</button>
           
           {/* Плашка (pill) с количеством тестов вместо прогресс-бара */}
           <span

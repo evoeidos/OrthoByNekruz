@@ -19,6 +19,7 @@ import { TasksTab }      from '@/components/TasksTab';
 import { StatsTab }      from '@/components/StatsTab';
 import { LessonsTab }    from '@/components/LessonsTab';
 import { Loader2 }       from 'lucide-react';
+import { SubjectType }   from '@/components/SubjectSelectScreen';
 import { useToast }      from '@/hooks/use-toast';
 import { applyClientAccessCacheVersion, clearPreviewClientKeys } from '@/lib/accessCache';
 import { clearLocalSession, clearSubjectPickedSession, hasSubjectPickedThisSession, markSubjectPickedThisSession } from '@/lib/appSession';
@@ -48,6 +49,7 @@ import { persistFacultyId, readStoredFacultyId, type FacultyPromo } from '@/lib/
 import { useFacultyId } from '@/hooks/use-faculty-id';
 import { bioFacultyHasTasks } from '@/lib/bioTasks';
 import { chemFacultyHasTasks } from '@/lib/chemTasks';
+import { AnimatePresence } from 'framer-motion';
 
 // ─── updateSafeAreas ─────────────────────────────────────────────────────────
 //
@@ -233,6 +235,7 @@ export default function Home() {
   const previewSyncBusyRef    = useRef(false);
   const { toast }    = useToast();
   const facultyIdForNav = useFacultyId(userFacultyId);
+  const [showSubjectSheet, setShowSubjectSheet] = useState(false);
 
   const PENDING_PAYMENT_SUBJECT_KEY = 'pending_payment_subject';
 
@@ -1921,9 +1924,14 @@ export default function Home() {
             onBioSectionChange={subjectHasQuestionGameModes(subject) ? setBioQuestionsSection : undefined}
           />
         ))}
-        {activeTab === 'tests'     && renderModuleTab('tests', (
-          <TestsTab subject={subject} onTestModeChange={setTestMode} bustDataCache={paymentFlowCacheBust} />
-        ))}
+       {activeTab === 'tests' && renderModuleTab('tests', (
+  <TestsTab
+    subject={subject}
+    onTestModeChange={setTestMode}
+    bustDataCache={paymentFlowCacheBust}
+    onOpenSubjectSheet={() => setShowSubjectSheet(true)}
+  />
+))}
         {activeTab === 'tasks'     && renderModuleTab('tasks', (
           <TasksTab subject={subject} onSecretTap={handleSecretTap} bustDataCache={paymentFlowCacheBust} />
         ))}
@@ -1947,6 +1955,31 @@ export default function Home() {
             }}
           />
         )}
+        {/* Subject bottom sheet (глобально на всех вкладках) */}
+<AnimatePresence>
+  {showSubjectSheet && (
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs"
+      onClick={() => setShowSubjectSheet(false)}
+    >
+      <div
+        className="w-full max-w-md max-h-[85vh] overflow-y-auto rounded-t-[24px] p-4"
+        style={{ background: 'var(--c-bg)' }}
+        onClick={e => e.stopPropagation()}
+      >
+        <SubjectSelectScreen
+          availableSubjects={statsAvailableSubjects}
+          onSelect={s => {
+            handleSubjectChangeWithPending(s);
+            setShowSubjectSheet(false);
+          }}
+          onBrowseCatalog={canBrowseCatalog ? handleBrowseCatalog : undefined}
+          browseCatalogBusy={catalogBrowseLoading}
+        />
+      </div>
+    </div>
+  )}
+</AnimatePresence>
       </div>
       <TrustAccessNotice
         visible={trustNoticeVisible}
