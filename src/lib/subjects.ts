@@ -363,6 +363,24 @@ export const SUBJECTS: SubjectConfig[] = [
     lsPrefix:       'eng',
     freeWithKey:    false,
     availableInDemo: false,
+  },
+  {
+    id:             'zGiSh',
+    label:          'Заболевания головы и шеи',
+    shortLabel:     'zGiSh',
+    sub:            'Вопросы · Тесты · Задачи',
+    badge:          '1 курс',
+    color:          'hsl(283, 68%, 71%)',
+    dimColor:       'hsl(50 90% 50% / 0.12)',
+    borderColor:    'hsl(50 90% 50% / 0.28)',
+    iconVariant:    'normal',
+    questionsFile:  'zGiSh_questions.json',
+    tasksFile:      'zGiSh_tasks.json',
+    testsFile:      'zGiSh_tests.json',
+    glossaryFile:   'zGiSh_glossary.json',
+    lsPrefix:       'zGiSh',
+    freeWithKey:    false,
+    availableInDemo: false,
   }
 ];
 

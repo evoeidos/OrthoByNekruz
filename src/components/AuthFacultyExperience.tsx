@@ -263,7 +263,7 @@ export function AuthHeroPitch() {
         className="m-0"
         style={{ fontSize: 13, color: '#a3e635', fontWeight: 600, lineHeight: 1.4, marginTop: 16 }}
       >
-        200+ студентов КрасГМУ уже готовятся здесь.
+        300+ студентов КрасГМУ уже готовятся здесь.
       </p>
     </div>
   );
